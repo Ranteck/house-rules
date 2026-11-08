@@ -111,6 +111,12 @@ convention, the repo wins.
     Why: a test that reproduced the bug before the fix, and passes unchanged afterwards,
     proves the bug is gone.
 
+6.4 For behavior changes, once the implementer's tests pass, have an agent in a fresh
+    context try to break the change and back each failure with a reproducible test. Use
+    property-based testing or fuzzing for wide input domains, and mutation testing to
+    check the tests of critical logic.
+    Why: tests written by the implementer share its blind spots.
+
 ## 7. Comments and prose
 
 7.1 A comment explains why, not what. If you need to explain what the code does, improve
