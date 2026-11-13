@@ -19,11 +19,13 @@ convention, the repo wins.
 
 ## 2. Scope
 
-2.1 Change only what was asked (including its tests). If you see another problem, point it
-    out and propose a fix separately; don't fix it without approval.
+2.1 Change or write only what was asked (including its tests). If you see another problem,
+    point it out and propose a fix separately; don't fix it without approval.
 
 2.2 Don't generalize for hypothetical cases. Abstract when there is a genuinely shared rule
-    or piece of knowledge, not because two blocks of code look alike.
+    or piece of knowledge, not because two blocks of code look alike. Reusable pieces
+    (skills, scripts, prompts) take the case's data (URLs, repos, paths) as parameters
+    instead of hardcoding it.
 
 2.3 Don't leave dead code, commented-out code, or TODOs without context.
 
