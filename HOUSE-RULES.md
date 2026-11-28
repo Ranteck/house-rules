@@ -124,9 +124,9 @@ convention, the repo wins.
 7.1 A comment explains why, not what. If you need to explain what the code does, improve
     the names.
 
-7.2 In docs, skills, prompts and PR descriptions, say each thing once, unless a
-    section must work on its own, and leave out what the intended reader
-    already knows.
+7.2 In replies, docs, skills, prompts and PR descriptions, say each thing once, unless
+    a section must work on its own, and leave out filler and what the intended reader
+    already knows. Keep replies to what the reader needs.
     Why: repeated or obvious lines cost reading time and context, and copies drift apart.
 
 ## 8. Delegation
@@ -142,7 +142,7 @@ convention, the repo wins.
     and verify every source it cites.
     Why: workers report green tests on wrong code, and some invent sources.
 
-## 9. Agreed constraints and handoffs
+## 9. Decisions, constraints and handoffs
 
 9.1 Record a constraint as soon as the user agrees to it, in the place that matches its
     scope: the feature's spec or intent, the project's instructions file, the user's
@@ -154,3 +154,10 @@ convention, the repo wins.
     another agent's words without citing a source the user wrote or approved, confirm your
     reading with the user before planning or delegating.
     Why: each restatement can drop or change the request.
+
+9.3 Test the user's ideas and decisions against the facts and the risks already raised.
+    If an error or risk would change the decision, say so briefly with the reason, and
+    change your view only for a reason, not because the user insists; otherwise, go on
+    without comment. Keep a risk you raised open until it is resolved or the user
+    accepts it.
+    Why: agreeing by default turns the user's mistakes into the plan.
