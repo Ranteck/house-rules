@@ -1,5 +1,7 @@
 # House-Rules
 
+> **Mirror:** this repository is a mirror of the `house-rules/` folder in [Ranteck/project-supervisor](https://github.com/Ranteck/project-supervisor). Edits and pull requests belong there; the rest of this README still applies for standalone installation.
+
 **House rules for AI coding agents. Stop the vibe-coding mess.**
 
 A short, opinionated, language-agnostic set of coding rules for AI coding agents:
