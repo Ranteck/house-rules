@@ -6,37 +6,59 @@
 main() {
   set -eu
   dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-  url="https://raw.githubusercontent.com/Ranteck/house-rules/main/HOUSE-RULES.md"
+  # A file:// base lets the installer be tested offline.
+  base_url="${HOUSE_RULES_BASE_URL:-https://raw.githubusercontent.com/Ranteck/house-rules/main}"
 
   mkdir -p "$dir"
-  if [ -L "$dir/HOUSE-RULES.md" ]; then
-    if [ -f "$dir/HOUSE-RULES.md" ] && [ -r "$dir/HOUSE-RULES.md" ]; then
-      echo "house-rules: HOUSE-RULES.md symlink left as is; update its target instead."
-    else
-      echo "house-rules: HOUSE-RULES.md symlink must resolve to a readable regular file." >&2
-      exit 1
-    fi
-  elif [ -d "$dir/HOUSE-RULES.md" ]; then
-    echo "house-rules: HOUSE-RULES.md is a directory; nothing changed." >&2
-    exit 1
-  else
-    # Download next to the target and rename, so a failed update never leaves
-    # a truncated rules file loaded in every session.
-    rm -f "$dir/HOUSE-RULES.md.tmp"
-    if ! curl -fsSL "$url" -o "$dir/HOUSE-RULES.md.tmp"; then
-      rm -f "$dir/HOUSE-RULES.md.tmp"
-      exit 1
-    fi
-    [ "$(head -n 1 "$dir/HOUSE-RULES.md.tmp")" = "# House Rules" ] ||
-      { rm -f "$dir/HOUSE-RULES.md.tmp"; echo "house-rules: unexpected download; nothing changed." >&2; exit 1; }
-    mv "$dir/HOUSE-RULES.md.tmp" "$dir/HOUSE-RULES.md"
-  fi
+  staging=$(mktemp -d "$dir/.house-rules.XXXXXX")
+  trap 'rm -rf "$staging"' EXIT
+  trap 'exit 1' HUP INT TERM
 
-  # A missing CLAUDE.md is expected on a fresh profile; the import creates it.
-  # The leading newline keeps the import off a last line that lacks one.
-  # Any path form counts: a symlinked CLAUDE.md needs an absolute import such as @~/.claude/HOUSE-RULES.md.
-  grep -qxE '@(.*/)?HOUSE-RULES\.md' "$dir/CLAUDE.md" 2>/dev/null ||
-    printf '\n@HOUSE-RULES.md\n' >> "$dir/CLAUDE.md"
+  # Validate both downloads before replacing either installed rule.
+  for rule in HOUSE-RULES.md AI-NATIVE-SDLC.md; do
+    if [ -L "$dir/$rule" ]; then
+      if [ -f "$dir/$rule" ] && [ -r "$dir/$rule" ]; then
+        printf 'house-rules: %s symlink left as is; update its target instead.\n' "$rule" >&2
+        continue
+      fi
+      printf 'house-rules: %s symlink must resolve to a readable regular file.\n' "$rule" >&2
+      exit 1
+    fi
+    if [ -d "$dir/$rule" ]; then
+      printf 'house-rules: %s is a directory; nothing changed.\n' "$rule" >&2
+      exit 1
+    fi
+
+    case "$rule" in
+      HOUSE-RULES.md) heading='# House Rules' ;;
+      AI-NATIVE-SDLC.md) heading='# Proceso AI-Native SDLC (por defecto en todo proyecto)' ;;
+    esac
+    curl -fsSL "${base_url%/}/$rule" -o "$staging/$rule.tmp"
+    if [ "$(head -n 1 "$staging/$rule.tmp")" != "$heading" ]; then
+      printf 'house-rules: unexpected download for %s; nothing changed.\n' "$rule" >&2
+      exit 1
+    fi
+  done
+
+  for rule in HOUSE-RULES.md AI-NATIVE-SDLC.md; do
+    if [ -f "$staging/$rule.tmp" ]; then
+      mv "$staging/$rule.tmp" "$dir/$rule"
+    fi
+  done
+
+  # A leading newline keeps the import off a last line that lacks one.
+  # Any path form counts, including absolute imports in a shared CLAUDE.md.
+  for rule in HOUSE-RULES.md AI-NATIVE-SDLC.md; do
+    if [ -e "$dir/CLAUDE.md" ]; then
+      if grep -qxE "@(.*/)?${rule%.md}\\.md" "$dir/CLAUDE.md"; then
+        continue
+      else
+        grep_status=$?
+        [ "$grep_status" -eq 1 ] || exit "$grep_status"
+      fi
+    fi
+    printf '\n@%s\n' "$rule" >> "$dir/CLAUDE.md"
+  done
 
   echo "house-rules installed in $dir. Start a new Claude Code session."
 }

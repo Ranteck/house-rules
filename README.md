@@ -1,20 +1,19 @@
 # House-Rules
 
-> **Mirror:** this repository is a mirror of the `house-rules/` folder in [Ranteck/project-supervisor](https://github.com/Ranteck/project-supervisor). Edits and pull requests belong there; the rest of this README still applies for standalone installation.
-
 **House rules for AI coding agents. Stop the vibe-coding mess.**
 
-A short, opinionated, language-agnostic set of coding rules for AI coding agents:
-search before writing, stay in scope, never swallow errors, log once and
-structured, validate config up front, never weaken a test to make it pass.
-See [`HOUSE-RULES.md`](HOUSE-RULES.md).
+- [`HOUSE-RULES.md`](HOUSE-RULES.md) sets language-agnostic coding rules for
+  AI agents. Search before writing, stay in scope, validate config up front,
+  and never weaken a test to make it pass.
+- [`AI-NATIVE-SDLC.md`](AI-NATIVE-SDLC.md) defines the development process
+  in Spanish, from intent to spec to plan, with approval before implementation.
 
 ## Why an import and not a skill
 
 A skill is loaded only when the model decides the task matches its
 description, so rules shipped as a skill get skipped exactly when you need
-them. house-rules is imported from your `CLAUDE.md`, the same way
-[rtk](https://github.com/rtk-ai/rtk) adds `@RTK.md`, so it is in context in
+them. Both rules are imported from your `CLAUDE.md`, the same way
+[rtk](https://github.com/rtk-ai/rtk) adds `@RTK.md`, so they are in context in
 every session.
 
 ## Install
@@ -23,11 +22,10 @@ every session.
 curl -fsSL https://raw.githubusercontent.com/Ranteck/house-rules/main/install.sh | sh
 ```
 
-[`install.sh`](install.sh) downloads `HOUSE-RULES.md` into `~/.claude` and adds
-`@HOUSE-RULES.md` to your `~/.claude/CLAUDE.md` unless it already imports
-`HOUSE-RULES.md`, with or without a path, so it is safe to run more than once. Rerunning replaces installer-managed copies;
-an existing `HOUSE-RULES.md` symlink is preserved, and its target must be
-updated separately. Start a new Claude Code session afterwards.
+[`install.sh`](install.sh) downloads `HOUSE-RULES.md` and `AI-NATIVE-SDLC.md`
+into `~/.claude` and adds an `@<filename>` import for each to
+`~/.claude/CLAUDE.md`. Existing imports count with or without a path.
+Start a new Claude Code session afterwards.
 
 **Several profiles?** The script honors `CLAUDE_CONFIG_DIR`. Run it once per
 profile, setting the variable for `sh`:
@@ -39,36 +37,41 @@ curl -fsSL https://raw.githubusercontent.com/Ranteck/house-rules/main/install.sh
 Or paste this into Claude Code:
 
 ```text
-Install house-rules by running: curl -fsSL https://raw.githubusercontent.com/Ranteck/house-rules/main/install.sh | sh
+Install the coding rules (HOUSE-RULES.md) and development process (AI-NATIVE-SDLC.md) by running: curl -fsSL https://raw.githubusercontent.com/Ranteck/house-rules/main/install.sh | sh
 ```
 
 ## Update
 
-Rerun the install command to replace installer-managed copies. An existing
-`HOUSE-RULES.md` symlink is preserved; update its target separately.
+Rerun the install command to replace the installed regular copies of both
+rules. Existing symlinks are preserved. Update their targets separately.
 
 ## Uninstall
 
 ```bash
 DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-sed -E -i.bak '/^@(.*\/)?HOUSE-RULES\.md$/d' "$DIR/CLAUDE.md" && rm "$DIR/HOUSE-RULES.md"
+sed -E -i.bak '/^@(.*\/)?(HOUSE-RULES|AI-NATIVE-SDLC)\.md$/d' "$DIR/CLAUDE.md" &&
+  rm -f "$DIR/HOUSE-RULES.md" "$DIR/AI-NATIVE-SDLC.md"
 ```
 
 This leaves a `CLAUDE.md.bak` backup next to your `CLAUDE.md`.
 
-If `CLAUDE.md` is a symlink, remove the import line in the file it points to
+If `CLAUDE.md` is a symlink, remove both import lines in the file it points to
 instead: `sed -i` replaces the link with a regular file.
 
 ## Codex and Antigravity
 
-Codex and Antigravity do not expand `@` imports. They read a copy of
-`HOUSE-RULES.md` inside a marked block in `~/.codex/AGENTS.md` and
-`~/.gemini/GEMINI.md`, next to each file's own content:
+Codex and Antigravity do not expand `@` imports. Paste both rules into
+marked blocks in `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`, next to each
+file's own content:
 
 ```markdown
 <!-- house-rules:start -->
 Paste the contents of HOUSE-RULES.md here.
 <!-- house-rules:end -->
+
+<!-- ai-native-sdlc:start -->
+Paste the contents of AI-NATIVE-SDLC.md here.
+<!-- ai-native-sdlc:end -->
 ```
 
 The installer does not manage these files.
@@ -77,9 +80,8 @@ without it, replace them by hand on every update.
 
 ## Your own rules
 
-Installer-managed copies of `HOUSE-RULES.md` are replaced on every update,
-so don't edit them. An existing symlink is preserved; update its target
-separately. Keep your own additions in your `CLAUDE.md`. When you correct an
+Installer-managed copies of both rules are replaced on every update.
+Keep your own additions in your `CLAUDE.md`. When you correct an
 agent for the same thing twice, that correction is a rule worth writing down
 there.
 
