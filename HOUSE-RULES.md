@@ -142,6 +142,17 @@ convention, the repo wins.
     and verify every source it cites.
     Why: workers report green tests on wrong code, and some invent sources.
 
+8.3 When an agent is designated as architect, the orchestrator takes to it, before
+    workers build on them, the design decisions that are costly to reverse and that
+    neither the approved spec nor the repo's patterns settle: component boundaries,
+    contracts between components, data models, new technology. It sends the sources
+    the user wrote or approved, the options and its own pick, applies the answer and
+    records it with its reason like a constraint (9.1). If it has a fact the
+    architect lacked, it sends it back once; if they still disagree, or the answer
+    contradicts something the user decided or approved, both positions go to the user.
+    Why: an orchestrator focused on finishing misses structural mistakes that
+    workers then build on.
+
 ## 9. Decisions, constraints and handoffs
 
 9.1 Record a constraint as soon as the user agrees to it, in the place that matches its
