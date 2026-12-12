@@ -144,14 +144,17 @@ convention, the repo wins.
 
 8.3 When an agent is designated as architect, the orchestrator takes to it, before
     workers build on them, the design decisions that are costly to reverse and that
-    neither the approved spec nor the repo's patterns settle: component boundaries,
-    contracts between components, data models, new technology. It sends the sources
-    the user wrote or approved, the options and its own pick, applies the answer and
-    records it with its reason like a constraint (9.1). If it has a fact the
-    architect lacked, it sends it back once; if they still disagree, or the answer
-    contradicts something the user decided or approved, both positions go to the user.
+    neither the approved spec nor the repo's patterns settle (component boundaries,
+    contracts between components, data models, new technology), with the sources the
+    user wrote or approved, the options and its own pick. It also takes to it the
+    problems the strongest workers could not solve, with the evidence, and, before a
+    spec or plan goes to the user, the reviewers' reports on it, with the draft and
+    its own verdict. It applies the answer and records a design decision with its
+    reason like a constraint (9.1). If it has a fact the architect lacked, it sends it
+    back once; if they still disagree, or the answer contradicts something the user
+    decided or approved, both positions go to the user.
     Why: an orchestrator focused on finishing misses structural mistakes that
-    workers then build on.
+    workers then build on, and grades the review of its own proposal.
 
 ## 9. Decisions, constraints and handoffs
 
