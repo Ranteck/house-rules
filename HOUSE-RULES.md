@@ -147,7 +147,9 @@ convention, the repo wins.
     workers build on them, the design decisions that are costly to reverse and that
     neither the approved spec nor the repo's patterns settle (component boundaries,
     contracts between components, data models, new technology), with the sources the
-    user wrote or approved, the options and its own pick. It also takes to it the
+    user wrote or approved, the options and its own pick. Choices between options
+    while drafting a spec or plan also go to the architect, not to the user, who
+    approves the finished spec or plan. It also takes to it the
     problems the strongest workers could not solve, with the evidence, and, before a
     spec or plan goes to the user, the reviewers' reports on it, with the draft and
     its own verdict. It applies the answer and records a design decision with its
