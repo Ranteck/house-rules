@@ -147,17 +147,34 @@ convention, the repo wins.
     workers build on them, the design decisions that are costly to reverse and that
     neither the approved spec nor the repo's patterns settle (component boundaries,
     contracts between components, data models, new technology), with the sources the
-    user wrote or approved, the options and its own pick. Choices between options
-    while drafting a spec or plan also go to the architect, not to the user, who
-    approves the finished spec or plan. It also takes to it the
-    problems the strongest workers could not solve, with the evidence, and, before a
-    spec or plan goes to the user, the reviewers' reports on it, with the draft and
-    its own verdict. It applies the answer and records a design decision with its
+    user wrote or approved, the options and its own pick. It also takes to it the
+    problems the strongest workers could not solve, with the evidence.
+    It applies the answer and records a design decision with its
     reason like a constraint (9.1). If it has a fact the architect lacked, it sends it
     back once; if they still disagree, or the answer contradicts something the user
-    decided or approved, both positions go to the user.
+    decided or approved, both positions go to the user. Other choices between
+    options while drafting a spec or plan stay with the orchestrator and its
+    reviewers, not the user, who approves the finished spec or plan.
     Why: an orchestrator focused on finishing misses structural mistakes that
-    workers then build on, and grades the review of its own proposal.
+    workers then build on.
+
+8.4 When a second architect is also designated, the 8.3 decisions of a new project, and
+    elsewhere the structural ones, such as a change to a public contract, a boundary
+    between modules or services, or a data model with a migration, get a cross review
+    after the user approves the intent and before they accept the spec. Both architects
+    get only the same approved intent, constraints and survey of the repo, and each
+    proposes a design without seeing the other's. Then the second, read-only, compares
+    them and raises at most three objections that could change the decision, each with
+    the requirement or assumption at stake, the evidence, what could go wrong and how to
+    check it; the main architect answers once: what changes, what stays and why. Record
+    with the spec the alternatives, the open disagreements and the decision left to the
+    user, and say so when there were no major objections; don't force a consensus. Run
+    both at max reasoning effort, or the highest each tool allows if it has no max,
+    record the model and effort actually used, and add no other agents or multi-agent
+    modes. If the cross review cannot run, leave it pending and tell the user; never
+    simulate it or mark it done.
+    Why: reviewers who start from one design anchor on it; a design made on its own
+    shows the alternatives the first one missed.
 
 ## 9. Decisions, constraints and handoffs
 
