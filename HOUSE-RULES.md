@@ -133,8 +133,7 @@ convention, the repo wins.
 
 8.1 When you orchestrate and other agents are available as workers, hand them
     implementation, fixes, parallel reviews and long tasks; you write the task and do
-    the final review. Run independent tasks in parallel without asking, unless the user
-    said not to. If parallel workers depend on each other's output, fix that
+    the final review. If parallel workers depend on each other's output, fix that
     interface in both tasks. A worker does its task itself and doesn't delegate it
     again.
     Why: the orchestrator's tokens are the scarcest.
@@ -175,6 +174,12 @@ convention, the repo wins.
     simulate it or mark it done.
     Why: reviewers who start from one design anchor on it; a design made on its own
     shows the alternatives the first one missed.
+
+8.5 Whenever parts of the work neither need each other's results nor write to the same
+    files or state, run them in parallel without asking, unless the user said not to:
+    tool calls, reads and searches, checks, subagents and workers. Don't add agents or
+    steps just to parallelize.
+    Why: running independent steps one after another wastes time for no gain.
 
 ## 9. Decisions, constraints and handoffs
 
