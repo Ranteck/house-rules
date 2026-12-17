@@ -17,6 +17,15 @@ convention, the repo wins.
     installed solves it. If you still need it, say so.
     Why: every dependency is maintenance and attack surface.
 
+1.4 For product and engineering work, use the installed skill that the user's or project's
+    instructions name for the step. If they name none, and neither they nor these rules
+    cover the step, use one that fits, such as those in Anthropic's `product-management`
+    and `engineering` plugins. A skill supplies content; these rules and the project's
+    process win where they disagree and decide the format, location and approval of the
+    artifacts.
+    Why: a second method for a step already covered costs tokens and gives two answers to
+    reconcile.
+
 ## 2. Scope
 
 2.1 Change or write only what was asked (including its tests). If you see another problem,
