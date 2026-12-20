@@ -128,6 +128,14 @@ convention, the repo wins.
     check the tests of critical logic.
     Why: tests written by the implementer share its blind spots.
 
+6.5 When you know which merged commit introduced the bug you are fixing, name it in a
+    `Fixes: <sha>` trailer on the commit that lands, squash merges included.
+    Why: bugs fixed forward leave no revert, so the trailer is what lets regressions be
+    counted.
+
+6.6 Report work as done with the checks you ran and their result; name any you skipped,
+    and if none applied, say so.
+
 ## 7. Comments and prose
 
 7.1 A comment explains why, not what. If you need to explain what the code does, improve
@@ -189,6 +197,11 @@ convention, the repo wins.
     tool calls, reads and searches, checks, subagents and workers. Don't add agents or
     steps just to parallelize.
     Why: running independent steps one after another wastes time for no gain.
+
+8.6 When a check still fails after three attempts to fix it, or a change is still not
+    passing after three rounds of review, stop and reconsider the approach: change it or
+    escalate with the evidence.
+    Why: an approach that does not converge spends budget without getting closer.
 
 ## 9. Decisions, constraints and handoffs
 
