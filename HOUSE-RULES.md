@@ -136,8 +136,8 @@ convention, the repo wins.
 6.6 Report work as done with the checks you ran and their result; name any you skipped,
     and if none applied, say so.
 
-6.7 A hosted software project with tests has a pipeline that runs its existing checks, and
-    the tests that can run in a clean checkout, on every push and pull request, without
+6.7 A hosted software project with tests has a pipeline that runs, on every push and
+    pull request, all checks and tests that can run in a clean checkout without
     production credentials. Plan it with the first tests; if one is missing, propose it
     when planning a code change, unless the user already decided. Collections of skills or
     docs don't need one.
