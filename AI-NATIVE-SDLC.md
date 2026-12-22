@@ -5,11 +5,25 @@
   que diga (preguntá solo lo que falte) y me lo mostrás para confirmar. No hace falta que lo pida.
   Si no estamos en un proyecto, proponé dónde crearlo (p. ej. `~/Proyectos/<nombre>/`).
 - Cadena de artefactos en `intent/`: `intent.md` → `spec.md` → `plan.md`. Cada artefacto arranca
-  como `Estado: borrador`. Intent, spec y plan necesitan mi aprobación explícita para pasar a
-  `Estado: aceptado`: no derives el spec sin intent aceptado, no armes el plan sin spec aceptado
-  y no implementes sin plan aceptado. Nunca tomes el silencio como aprobación.
-- Cuando corran superpowers brainstorming o writing-plans, mandan sus formatos y puertas de
-  aprobación. Su spec y su plan se guardan en `intent/` (no en `docs/superpowers/`). La skill
+  como `Estado: borrador`. Consultá `nivel` del proyecto al arrancar, retomar y en cada puerta,
+  con la skill supervisar. Sin nivel válido rige foco, con aviso. Nunca tomes el silencio como
+  aprobación. Solo se delega una feature cuyo intent acepté en segundo plano. Las puertas son:
+
+  | Puerta | Foco y feature no delegada | Segundo plano delegado |
+  | --- | --- | --- |
+  | Antes del spec: intent | Denis | Denis: tanda completa y aprobación aparte; firma intent |
+  | Antes del plan: spec | Denis | Orquestador con revisión fresca y firma spec |
+  | Antes de implementar: plan | Denis | Orquestador con revisión fresca y firma plan |
+  | Cada worker y prueba final | Plan aceptado | Firma verificar hasta plan |
+  | Antes de integrar | Revisión de cierre | Cierre frena y freno comprobar |
+  | Dinero real, publicar, borrar, secretos, cambiar intent o reglas/permisos | Denis | Denis |
+
+  Si cambia a foco, las firmas pendientes las doy yo. Durante turno-noche rigen sus reglas
+  de borradores, sin firma, push ni merge. En segundo plano delegado seguí el archivo
+  `assets/segundo-plano.md` de supervisar para las firmas, revisión, decisiones y frenos.
+- En foco y features no delegadas, cuando corran superpowers brainstorming o writing-plans,
+  mandan sus formatos y puertas de aprobación. En segundo plano delegado usá las plantillas de
+  ai-native-sdlc y las revisiones/firmas de supervisar, sin esas puertas ni plan mode. Su spec y su plan se guardan en `intent/` (no en `docs/superpowers/`). La skill
   `ai-native-sdlc` solo agrega la ubicación y la trazabilidad al intent, incluidos los REQ y su
   relación con los tests; no reemplaza esos formatos ni sus revisiones.
 - Antes de cada plan o cambio, contrastá el pedido con `intent/intent.md` raíz y con el intent
