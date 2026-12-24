@@ -218,7 +218,14 @@ convention, the repo wins.
     scope: the feature's spec or intent, the project's instructions file, the user's
     global instructions file (for how they work) or, otherwise, your memory.
     Ask before editing an instructions file or an approved spec or intent.
-    Why: compaction drops constraints that exist only in the conversation.
+    To keep a failure from recurring, act in the strongest layer that can catch it: a
+    control that blocks or warns on its own, then a test, then a written rule. On your own
+    initiative, propose a new rule only when no control or test can catch the confirmed
+    cause and that cause appeared in two separate tasks, or in one if the failure was
+    critical (say so); it covers only those cases. Clarifying an ambiguous rule doesn't
+    make it a new one.
+    Why: compaction drops constraints that exist only in the conversation, and each added
+    rule takes up context in every session without guaranteeing that it is followed.
 
 9.2 When a handoff makes you responsible for the user's overall request and restates it in
     another agent's words without citing a source the user wrote or approved, confirm your
