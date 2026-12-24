@@ -143,6 +143,8 @@ convention, the repo wins.
     docs don't need one.
     Why: it is a run that does not depend on an agent doing it and reporting it.
 
+6.8 When you review a change, also follow the `REVIEW.md` at the repo root, if there is one.
+
 ## 7. Comments and prose
 
 7.1 A comment explains why, not what. If you need to explain what the code does, improve
