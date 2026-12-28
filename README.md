@@ -4,7 +4,8 @@
 
 - [`HOUSE-RULES.md`](HOUSE-RULES.md) sets language-agnostic coding rules for
   AI agents. Search before writing, stay in scope, validate config up front,
-  and never weaken a test to make it pass.
+  and never weaken a test to make it pass. It also sets a minimum for visual
+  work, from interfaces to slides.
 - [`AI-NATIVE-SDLC.md`](AI-NATIVE-SDLC.md) defines the development process
   in Spanish, from intent to spec to plan, with approval before implementation.
 

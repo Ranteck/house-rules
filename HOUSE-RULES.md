@@ -243,3 +243,42 @@ convention, the repo wins.
     or an approved artifact already settle: take it where it comes up.
     Why: every question passed up the chain spends the user's attention on what is
     already decided.
+
+## 10. Visual design
+
+These rules apply to anything people look at: interfaces, sites, dashboards, charts,
+slides, diagrams and documents. A brand or design system the project already has wins.
+
+10.1 No colored border down one side of a card, panel or callout. If it must stand out,
+    use its title, its position or one quiet full border.
+
+10.2 Delete extra text: subtitles that repeat the title, captions that describe what is
+    already visible, instructions nobody needs. Keep accessibility text and the context
+    needed to act or read the data (labels, units, sources).
+
+10.3 Never open a modal from another modal. Continue in the same one, inline or on a page.
+
+10.4 Write plain copy: concrete words, buttons that name their action, errors that say
+    what happened and what to do next. No slogans.
+
+10.5 Before delivering, look at the rendered result (if you can't render it, say so),
+    critique it and delete from your change whatever it works without, except content
+    the user asked for and what 10.2 keeps.
+
+10.6 Badges are for exceptions: a state someone has to notice or act on, not the normal
+    state of every item.
+
+10.7 No layout shift: reserve the space of whatever loads or appears later, and don't let
+    hover, selection or messages move the rest.
+
+10.8 When a row or card opens something, make its whole surface clickable, with a real
+    link or button inside for the keyboard, and keep its other controls working.
+
+10.9 Before designing a new screen or piece, study how two or three real products or
+    published pieces solve the same task (the product itself, screenshots or docs, not
+    your memory) and say which. If you can't access any, say so.
+
+10.10 Use one skeleton: the same grid, spacing and position of titles and actions across
+    the screens, slides or charts of a piece. Loading placeholders keep it too.
+    Why: generated work gives itself away by decoration and filler, and each piece laid
+    out its own way has to be learned again.
