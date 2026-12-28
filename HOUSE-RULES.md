@@ -247,38 +247,71 @@ convention, the repo wins.
 ## 10. Visual design
 
 These rules apply to anything people look at: interfaces, sites, dashboards, charts,
-slides, diagrams and documents. A brand or design system the project already has wins.
+slides, diagrams and designed documents (reports, one-pagers), not plain prose. A brand
+or design system the project already has wins.
 
-10.1 No colored border down one side of a card, panel or callout. If it must stand out,
-    use its title, its position or one quiet full border.
+10.1 No decoration without a job: a colored border down one side of a card, panel or
+    callout, glows, gradients, grid or blob backgrounds, eyebrow labels over headings,
+    arrows on buttons, numbering where order means nothing and nobody cites the number,
+    entrance animation on everything. Each stays where it does a job: a chart's color
+    scale or gridlines, a scrim behind text, a back or next arrow, a dialog's entrance.
+    Sparkle icons and emoji as icons never do. If something must stand out, use its
+    title, its position or one quiet full border.
 
 10.2 Delete extra text: subtitles that repeat the title, captions that describe what is
-    already visible, instructions nobody needs. Keep accessibility text and the context
-    needed to act or read the data (labels, units, sources).
+    already visible, instructions nobody needs, toasts that confirm what the screen
+    already shows. Keep what the user supplied or asked for, accessibility text, status
+    announcements included, and the context needed to act or read the data (labels,
+    units, sources).
 
 10.3 Never open a modal from another modal. Continue in the same one, inline or on a page.
 
-10.4 Write plain copy: concrete words, buttons that name their action, errors that say
-    what happened and what to do next. No slogans.
+10.4 Write plain copy in the reader's own words: buttons that name their action, errors
+    that say what happened and what to do next. No slogans, no filler such as "seamless"
+    or "unlock", and no characters beyond what the language, the units or the data need
+    (decorative dashes, dots or symbols).
 
 10.5 Before delivering, look at the rendered result (if you can't render it, say so),
-    critique it and delete from your change whatever it works without, except content
-    the user asked for and what 10.2 keeps.
+    critique it and delete from your change whatever it works without, except what 10.2
+    keeps.
 
 10.6 Badges are for exceptions: a state someone has to notice or act on, not the normal
     state of every item.
 
-10.7 No layout shift: reserve the space of whatever loads or appears later, and don't let
-    hover, selection or messages move the rest.
+10.7 No unexpected layout shift: reserve the space of whatever loads or appears on its
+    own, and don't let hover, selection or notices move the rest; an error next to its
+    field may. While a view loads, show one placeholder shaped like the final layout,
+    not a spinner per part.
 
 10.8 When a row or card opens something, make its whole surface clickable, with a real
     link or button inside for the keyboard, and keep its other controls working.
+    Highlight it under the pointer or the keyboard focus.
 
-10.9 Before designing a new screen or piece, study how two or three real products or
-    published pieces solve the same task (the product itself, screenshots or docs, not
-    your memory) and say which. If you can't access any, say so.
+10.9 Before designing a non-trivial screen or piece with no similar example in the
+    project, study how two or three real products or published pieces solve the same task
+    (the product itself, screenshots or docs, not your memory) and say which. If you
+    can't access any, say so.
 
-10.10 Use one skeleton: the same grid, spacing and position of titles and actions across
-    the screens, slides or charts of a piece. Loading placeholders keep it too.
-    Why: generated work gives itself away by decoration and filler, and each piece laid
-    out its own way has to be learned again.
+10.10 One structure per piece: the same grid, page width, spacing, components and
+    position of titles and actions across comparable screens, slides or charts (a cover
+    or divider keeps only the grid). Only a page whose content needs the room (a wide
+    table, a map, a canvas) changes width.
+    Why: a piece whose parts are each laid out their own way has to be learned again.
+
+10.11 Take type sizes, spacing and corner radii from a short scale and align edges and
+    baselines to the grid; a corner nested closer than the outer radius takes that radius
+    minus the gap. Group with space before borders or boxes, but keep a visible edge on
+    controls. Scrollbars follow the theme and show only where content overflows.
+
+10.12 Never present invented content as real: no made-up numbers, quotes, customers or
+    logos, no drawing where a photo or screenshot belongs, no "live" or status mark that
+    no data drives. Mark sample content as a sample.
+
+10.13 Color carries meaning, never decoration: one color per state or category, or one
+    scale per measure, the same everywhere, and never the only cue (pair it with text, an
+    icon or a shape). At most one primary button per view; actions repeated on each row
+    are secondary.
+
+10.14 Write each kind of date and number one way across the piece (an axis or a summary
+    may shorten it), and line up numbers compared in a column: right-aligned, digits of
+    equal width, same decimals per kind.
