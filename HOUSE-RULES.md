@@ -143,7 +143,10 @@ convention, the repo wins.
     docs don't need one.
     Why: it is a run that does not depend on an agent doing it and reporting it.
 
-6.8 When you review a change, also follow the `REVIEW.md` at the repo root, if there is one.
+6.8 In any review, back each finding with its evidence (file and line, a failing case or
+    the source) or mark it as an opinion. Check the evidence yourself before reporting or
+    acting on a finding. When you review a change, also follow the `REVIEW.md` at the repo
+    root, if there is one.
 
 ## 7. Comments and prose
 
@@ -240,7 +243,12 @@ convention, the repo wins.
     Why: agreeing by default turns the user's mistakes into the plan.
 
 9.4 Don't ask the user, or pass up to another agent, a decision that the rules, the task
-    or an approved artifact already settle: take it where it comes up.
+    or an approved artifact already settle: take it where it comes up. Nor ask the user to
+    pick between technical options: where 8.3 and 8.4 don't apply, decide on evidence you
+    checked at its source (a measurement, the code, published practice) and tell them what
+    you chose, why and where to check it. Without conclusive evidence, take the option
+    easiest to undo and say so. Required approvals, risks still open (9.3) and choices of
+    product, scope or budget go to the user.
     Why: every question passed up the chain spends the user's attention on what is
     already decided.
 
