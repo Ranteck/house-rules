@@ -199,8 +199,11 @@ convention, the repo wins.
     user, and say so when there were no major objections; don't force a consensus. Run
     both at max reasoning effort, or the highest each tool allows if it has no max,
     record the model and effort actually used, and add no other agents or multi-agent
-    modes. If the cross review cannot run, leave it pending and tell the user; never
-    simulate it or mark it done.
+    modes, with one exception: if a third architect is designated and a disagreement
+    that would change the decision remains after the main architect's answer, consult it
+    once, read-only, with both designs and the exchange. It advises and does not decide;
+    if it cannot run, say so next to the open disagreement. If the cross review cannot
+    run, leave it pending and tell the user; never simulate it or mark it done.
     Why: reviewers who start from one design anchor on it; a design made on its own
     shows the alternatives the first one missed.
 
