@@ -167,9 +167,12 @@ convention, the repo wins.
     again.
     Why: the orchestrator's tokens are the scarcest.
 
-8.2 Before integrating a worker's result, read the full diff, run the checks yourself
-    and verify every source it cites.
-    Why: workers report green tests on wrong code, and some invent sources.
+8.2 Before integrating a worker's result, read the full diff, verify every source it
+    cites and run the checks yourself or, if you wrote any of the change, have an agent
+    that did not write it run them. The worker still runs its own tests, but its report
+    does not count as verification. Read the exit codes and counts in the saved output.
+    Why: workers report green tests on wrong code, some invent sources, and nobody
+    should be the only one to verify their own change.
 
 8.3 When an agent is designated as architect, the orchestrator takes to it, before
     workers build on them, the design decisions that are costly to reverse and that
